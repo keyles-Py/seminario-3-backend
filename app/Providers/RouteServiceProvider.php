@@ -22,12 +22,6 @@ class RouteServiceProvider extends ServiceProvider
 
         // 2. Mapear las rutas
         $this->routes(function () {
-            
-            // Cargar Rutas WEB (opcional, si existiera routes/web.php)
-            // Route::middleware('web')
-            //     ->group(base_path('routes/web.php'));
-
-            // 🚨 ESTO ES LO CRUCIAL: Cargar Rutas API 🚨
             Route::middleware('api')
                 ->prefix('api')
                 ->group(base_path('routes/api.php'));

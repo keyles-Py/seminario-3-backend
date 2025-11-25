@@ -143,8 +143,7 @@ class ResultadoController extends Controller
     // Aquí iría el método stats() para GET /api/usuario/estadisticas
     public function stats(Request $request)
     {
-        // ... Lógica para devolver estadísticas del usuario
-        // Ejemplo: Resultados recientes, promedio total, etc.
+
         $usuarioId = auth()->id();
         $resultados = Resultado::where('id_usuario', $usuarioId)
                                ->with('simulacro')

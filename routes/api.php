@@ -10,10 +10,10 @@ use App\Http\Controllers\Admin\AdminPreguntaController;
 
 Route::prefix('auth')->controller(LoginController::class)->group(function () {
     // Endpoint: POST /api/auth/register
-    Route::post('register', 'register');
+    Route::post('register', 'register');//funciona
     
     // Endpoint: POST /api/auth/login
-    Route::post('login', 'login');
+    Route::post('login', 'login');//funciona
 });
 
 Route::middleware('auth:sanctum')->group(function () {
@@ -21,7 +21,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // Rutas para Simulacros y Resultados (Estudiante)
     
     // Endpoint: GET /api/simulacros (Listar simulacros disponibles)
-    Route::get('/simulacros', [SimulacroController::class, 'index']);
+    Route::get('/simulacros', [SimulacroController::class, 'index']);//funciona
     
     // Endpoint: GET /api/simulacros/{simulacroId} (Ver detalles del simulacro)
     Route::get('/simulacros/{simulacroId}', [SimulacroController::class, 'show']);
@@ -34,12 +34,12 @@ Route::middleware('auth:sanctum')->group(function () {
     
     // Endpoint: GET /api/usuario/estadisticas (Estadísticas generales del estudiante)
     Route::get('/usuario/estadisticas', [ResultadoController::class, 'stats']);
-    
+    //Funciona
     
     // Rutas para Banco de Preguntas (Estudio)
     
     // Endpoint: GET /api/banco-preguntas (Listar preguntas del banco)
-    Route::get('/banco-preguntas', [BancoPreguntasController::class, 'index']);
+    Route::get('/banco-preguntas', [BancoPreguntasController::class, 'index']); //Da error
     
     // Endpoint: GET /api/banco-preguntas/{preguntaId} (Ver detalles de una pregunta)
     Route::get('/banco-preguntas/{preguntaId}', [BancoPreguntasController::class, 'show']);

@@ -82,15 +82,15 @@ class LoginController extends Controller
         ]);
         
         // 2. Intentar autenticar con credenciales
-        if (!Auth::attempt($request->only('correo', 'password'))) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Credenciales inválidas.'
-            ], 401); // 401 Unauthorized
+        if (!Auth::guard('web')->attempt($request->only('correo', 'password'))){
+        return response()->json([
+            'status' => 'error',
+            'message' => 'Credenciales inválidas.'
+            ], 401);
         }
 
         // 3. Si es exitoso, obtener el usuario autenticado
-        $usuario = Usuario::where('correo', $request->correo)->firstOrFail();
+        $usuario = \App\Models\Usuario::where('correo', $request->correo)->firstOrFail();
 
         // 4. Revocar tokens antiguos (opcional, pero buena práctica) y generar uno nuevo
         // $usuario->tokens()->delete();

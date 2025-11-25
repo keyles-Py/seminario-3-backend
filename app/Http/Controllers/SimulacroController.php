@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Simulacro;
+use App\Http\Resources\SimulacroResource;
 use Illuminate\Http\Request;
 
 class SimulacroController extends Controller
