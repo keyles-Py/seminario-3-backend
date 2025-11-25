@@ -10,6 +10,7 @@ class Area extends Model
 {
     use HasFactory;
 
+    public $timestamps = false;
     protected $primaryKey = 'id_area';
     protected $table = 'area';
 

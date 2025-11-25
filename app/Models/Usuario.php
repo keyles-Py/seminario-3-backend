@@ -13,6 +13,9 @@ class Usuario extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
 
+    public $timestamps = false;
+    protected $table = 'usuario';
+
     protected $primaryKey = 'id_usuario';
 
     protected $fillable = [

@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Estudiante extends Model
 {
     use HasFactory;
+    public $timestamps = false;
 
     protected $primaryKey = 'id_usuario';
     public $incrementing = false;

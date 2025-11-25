@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Tipo extends Model
 {
     use HasFactory;
+    public $timestamps = false;
 
     protected $primaryKey = 'id_tipo';
     protected $table = 'tipo';
